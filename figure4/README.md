@@ -1,6 +1,6 @@
 # Figure 4A and 4B: agreement with human explanations
 
-COMP3314 group project. This folder reproduces the attribution bars of Figure 4 in
+Reproduction of the attribution bars of Figure 4 in
 **Lundberg & Lee (2017), A Unified Approach to Interpreting Model Predictions**,
 NIPS 30, pp. 4765–4774 (arXiv:1705.07874v2), Section 5.2.
 

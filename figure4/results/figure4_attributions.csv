@@ -1,0 +1,13 @@
+panel,method,phi_1,phi_2,phi_3,sum_phi,f(x)-f(ref),explained_output,L1_to_paper_human
+A,"SHAP (exact, Eq. 8)",1.0,1.0,0.0,2.0,2.0,2.0,0.0
+A,Kernel SHAP (shap package),1.0,1.0,0.0,2.0,2.0,2.0,0.0
+A,LIME (population limit),-1.1542,-1.1542,-0.064,-2.3725,2.0,2.6461,4.3725
+A,"LIME (lime package, mean)",-1.1443,-1.1462,-0.0659,-2.3564,2.0,2.6493,4.3564
+A,"Banzhaf (LIME, infinite width)",1.0,1.0,0.0,2.0,2.0,nan,0.0
+B,"SHAP (exact, Eq. 8)",3.0,2.0,0.0,5.0,5.0,5.0,0.0
+B,Kernel SHAP (shap package),3.0,2.0,0.0,5.0,5.0,5.0,0.0
+B,"Max SHAP (ours, O(M^2))",3.0,2.0,0.0,5.0,5.0,5.0,0.0
+B,Orig. DeepLIFT (max routing),5.0,0.0,0.0,5.0,5.0,5.0,4.0
+B,LIME (population limit),1.9229,0.9229,-0.032,2.8138,5.0,5.323,2.1862
+B,"LIME (lime package, mean)",1.9222,0.9229,-0.0346,2.8106,5.0,5.3211,2.1894
+B,"Banzhaf (LIME, infinite width)",3.0,2.0,0.0,5.0,5.0,nan,0.0

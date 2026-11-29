@@ -1,0 +1,35 @@
+Figure 4 reproduction: Lundberg & Lee (2017)
+Command settings: {"output_dir": "results", "lime_samples": 5000, "lime_width": 0.25, "repeats": 200, "seed": 2026, "check_trials": 50}
+Python 3.13.18, numpy 2.5.3, shap 0.54.1, lime 0.2.0.1, scikit-learn 1.9.1
+Runtime: 25.0 s
+
+Panel A: x = [1.0, 1.0, 1.0], reference = [0.0, 0.0, 0.0], f(x) = 2, f(reference) = 0
+  Paper (read from figure): {'Human': [1.0, 1.0, 0.0], 'SHAP': [1.0, 1.0, 0.0], 'LIME': [-1.17, -1.17, -0.07]}
+  SHAP (exact, Eq. 8)              [1.0, 1.0, 0.0]  sum=2.0  explained output=2.0  L1 to human=0.0
+  Kernel SHAP (shap package)       [1.0, 1.0, 0.0]  sum=2.0  explained output=2.0  L1 to human=0.0
+  LIME (population limit)          [-1.1542, -1.1542, -0.064]  sum=-2.3725  explained output=2.6461  L1 to human=4.3725
+  LIME (lime package, mean)        [-1.1443, -1.1462, -0.0659]  sum=-2.3564  explained output=2.6493  L1 to human=4.3564
+  Banzhaf (LIME, infinite width)   [1.0, 1.0, 0.0]  sum=2.0  explained output=nan  L1 to human=0.0
+
+Panel B: x = [5.0, 4.0, 0.0], reference = [0.0, 0.0, 0.0], f(x) = 5, f(reference) = 0
+  Paper (read from figure): {'Human': [3.0, 2.0, 0.0], 'SHAP': [3.0, 2.0, 0.0], 'LIME': [1.93, 0.95, -0.03], 'Orig. DeepLIFT': [5.0, 0.0, 0.0]}
+  SHAP (exact, Eq. 8)              [3.0, 2.0, 0.0]  sum=5.0  explained output=5.0  L1 to human=0.0
+  Kernel SHAP (shap package)       [3.0, 2.0, 0.0]  sum=5.0  explained output=5.0  L1 to human=0.0
+  Max SHAP (ours, O(M^2))          [3.0, 2.0, 0.0]  sum=5.0  explained output=5.0  L1 to human=0.0
+  Orig. DeepLIFT (max routing)     [5.0, 0.0, 0.0]  sum=5.0  explained output=5.0  L1 to human=4.0
+  LIME (population limit)          [1.9229, 0.9229, -0.032]  sum=2.8138  explained output=5.323  L1 to human=2.1862
+  LIME (lime package, mean)        [1.9222, 0.9229, -0.0346]  sum=2.8106  explained output=5.3211  L1 to human=2.1894
+  Banzhaf (LIME, infinite width)   [3.0, 2.0, 0.0]  sum=5.0  explained output=nan  L1 to human=0.0
+
+LIME local-accuracy gap at the chosen width (intercept + sum(coef) - f(x)):
+  Panel A, width 0.25: 0.6461
+  Panel B, width 0.25: 0.3230
+
+Max SHAP vs brute-force enumeration:
+  M= 3: max |error| 8.88e-16, 0.0435 ms vs 0.1683 ms per game
+  M= 5: max |error| 8.88e-16, 0.0519 ms vs 1.0736 ms per game
+  M= 8: max |error| 3.11e-15, 0.0652 ms vs 13.3156 ms per game
+  M=10: max |error| 5.33e-15, 0.1211 ms vs 68.4731 ms per game
+  M=12: max |error| 5.57e-14, 0.1549 ms vs 355.9762 ms per game
+
+Extra case, max game with scores (5, 4, 3): Shapley [2.5, 1.5, 1.0], Banzhaf [2.25, 1.25, 0.75] (they differ once three players matter).

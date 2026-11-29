@@ -38,3 +38,15 @@ The implementation uses the same independent Bernoulli background for every esti
 ## Paper reference
 
 Scott M. Lundberg and Su-In Lee. “A Unified Approach to Interpreting Model Predictions.” NeurIPS 2017. arXiv:1705.07874v2. Figure 3 compares Kernel SHAP (debiased lasso), Shapley sampling, and LIME, plotting one feature's estimates for dense and sparse decision trees with 200 repetitions and 10th/90th percentile ranges.
+
+## Contributions, reused code, and sources
+
+**Written for this project:** `reproduce_fig3b.py` defines the synthetic sparse tree and background value function, enumerates the exact reference Shapley values, implements the Kernel-SHAP-style weighted fit, permutation-based Shapley sampling, and LIME-style surrogate, and writes the plot and result summaries. These are project implementations of the methods for a transparent synthetic experiment; they are not the original authors’ software or exact hidden experimental setup.
+
+**Reused software:** no SHAP or LIME package implementation is called by this script, and no code from their repositories is copied into this folder. NumPy is used for random sampling and numerical calculations; the remaining implementation uses Python's standard library. The synthetic model, estimator code, experiment, and plot are our contributions, guided by the paper's descriptions of the methods.
+
+**Sources:**
+
+- Lundberg, S. M. and Lee, S.-I. (2017). “A Unified Approach to Interpreting Model Predictions.” NeurIPS 2017, Figure 3B and Section 5.1. [Paper](https://proceedings.neurips.cc/paper_files/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf). This is the source for the sparse-feature experiment and method descriptions; the synthetic tree and results here are ours.
+- [SHAP project](https://github.com/shap/shap), as a source for the Kernel SHAP method reference. No SHAP package code is reused in this script.
+- [LIME project](https://github.com/marcotcr/lime), as a source for the LIME method reference. No LIME package code is reused in this script.

@@ -33,3 +33,15 @@ In Google Colab, upload `replicate_figure3a.py` and `requirements.txt` to the Fi
 - `attribution_estimates.csv` contains the 4,200 individual estimates. `figure3a_replication.png` plots those estimates.
 
 Figure 3A motivates the comparison design. The data, tree, background, input, settings, and budgets here are specified for this synthetic replication, so curve heights and relative performance can differ from the published figure.
+
+## Contributions, reused code, and sources
+
+**Written for this project:** `replicate_figure3a.py` generates the synthetic ten-feature dataset and background, trains the decision tree, computes the exact Shapley reference by coalition enumeration, implements the permutation Shapley sampler and model-call counter, runs the trials, and produces the CSV files and plot. The synthetic setup is our design; it is not the original paper's unpublished tree or data.
+
+**Reused software:** the experiment calls the published `shap.KernelExplainer` and `lime.lime_tabular.LimeTabularExplainer` through their Python APIs. NumPy, scikit-learn, and Matplotlib provide numerical operations, the decision-tree implementation, and plotting. We did not copy implementation code from the SHAP or LIME repositories into this folder. The SHAP and LIME estimates therefore use library implementations, while the synthetic experiment, sampling estimator, reference calculation, evaluation, and plotting are project contributions.
+
+**Sources:**
+
+- Lundberg, S. M. and Lee, S.-I. (2017). “A Unified Approach to Interpreting Model Predictions.” NeurIPS 2017, Figure 3A and Section 5.1. [Paper](https://proceedings.neurips.cc/paper_files/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf). This is the source for the comparison and experimental motivation; the synthetic data and results here are ours.
+- [SHAP project](https://github.com/shap/shap), specifically the `KernelExplainer` API used by this experiment.
+- [LIME project](https://github.com/marcotcr/lime), specifically `LimeTabularExplainer`.

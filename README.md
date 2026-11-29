@@ -85,14 +85,6 @@ We did not copy code from the paper's authors. Where we followed their protocol,
 for example the MNIST masking rule from the DeepLIFT notebook, the folder README
 says so and cites the source.
 
-## Team
-
-| Member | Contribution |
-| --- | --- |
-| Meng Yuxuan (3036720577) | _TODO_ |
-| Myat Su Mon (3036445878) | _TODO_ |
-| Aidana Medetova (3036191556) | _TODO_ |
-| Shreyansh Mishra (3036241193) | Report Section 2 (methods, Kernel SHAP pseudocode, course-topic table); Figure 4A/4B reproduction (`figure4/`): toy models, exact Shapley enumeration, O(M²) Max SHAP algorithm, LIME and DeepLIFT baselines, LIME kernel-width study, tests |
 
 ## References
 
